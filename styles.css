@@ -1,7 +1,7 @@
 :root {
   --primary: #370e68;
   --primary-rgb: 55, 14, 104;
-  --font-main: "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-main: "Microsoft YaHei", "思源黑体", sans-serif;
   --bg-deep:  #370e68;
   --bg-deeper:  #370e68;
   --bg-card: rgba(var(--primary-rgb), 0.78);
