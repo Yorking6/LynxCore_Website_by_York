@@ -1,21 +1,24 @@
 :root {
-  --primary: #370e68;
-  --primary-rgb: 55, 14, 104;
-  --font-main: "Microsoft YaHei", "思源黑体", sans-serif;
-  --bg-deep:  #370e68;
-  --bg-deeper:  #370e68;
-  --bg-card: rgba(var(--primary-rgb), 0.78);
-  --surface: rgba(30, 30, 47, 0.62);
-  --surface-strong: rgba(var(--primary-rgb), 0.92);
-  --border-subtle: var(--primary);
-  --border-soft: rgba(0, 212, 170, 0.28);
-  --accent: #00d4aa;
+  /* 2. 颜色重构：主色调、点缀色、文字色及浅色调和色 */
+  --primary: #40266E;
+  --primary-rgb: 64, 38, 110;
+  /* 1. 全局字体：英文 Xolonium，中文思源黑体 */
+  --font-main: "Xolonium", "Source Han Sans SC", "思源黑体", sans-serif;
+  --bg-deep: #B9BEC9;
+  --bg-deeper: #F4F4F6;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --surface: rgba(244, 244, 246, 0.7);
+  --surface-strong: rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(64, 38, 110, 0.15);
+  --border-soft: rgba(123, 76, 194, 0.25);
+  --accent: #7B4CC2;
   --accent-2: var(--primary);
   --danger: #ff5c7a;
-  --text: #f7fbff;
-  --muted: #b8bfd6;
-  --muted-2: #8f96ae;
-  --shadow: 0 20px 70px rgba(0, 0, 0, 0.38);
+  --text: #24143F;
+  --muted: #574673;
+  --muted-2: #82729c;
+  /* 浅色背景下阴影调轻，更显高级感 */
+  --shadow: 0 15px 45px rgba(64, 38, 110, 0.12);
   --radius: 8px;
   --radius-sm: 6px;
   --max: 1180px;
@@ -33,10 +36,13 @@ body {
   margin: 0;
   font-family: var(--font-main);
   color: var(--text);
+  /* 3. 正文字体适当放大 (由浏览器默认16px提升至17px基准，更易阅读) */
+  font-size: 17px;
+  /* 2. 背景色：#B9BEC9 和 #F4F4F6 之间的渐变色调和 */
   background:
-    radial-gradient(circle at 18% 2%, rgba(var(--primary-rgb), 0.5), transparent 32rem),
-    radial-gradient(circle at 88% 14%, rgba(0, 212, 170, 0.18), transparent 28rem),
-    linear-gradient(180deg, var(--bg-deep), var(--bg-deeper) 46%, #070217);
+    radial-gradient(circle at 18% 2%, rgba(123, 76, 194, 0.1), transparent 32rem),
+    radial-gradient(circle at 88% 14%, rgba(64, 38, 110, 0.08), transparent 28rem),
+    linear-gradient(180deg, var(--bg-deep), var(--bg-deeper) 46%, #e6e8ed);
   line-height: 1.65;
 }
 
@@ -89,7 +95,7 @@ textarea {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--bg-deep);
+  background: var(--bg-deeper);
   animation: loader-out 0.45s ease 0.82s forwards;
 }
 
@@ -102,7 +108,7 @@ textarea {
   color: var(--accent);
   font-family: var(--font-main);
   letter-spacing: 0;
-  box-shadow: 0 0 28px rgba(0, 212, 170, 0.35);
+  box-shadow: 0 0 28px rgba(123, 76, 194, 0.2);
   animation: loader-pulse 0.82s ease;
 }
 
@@ -133,8 +139,8 @@ textarea {
   gap: 24px;
   align-items: center;
   padding: 14px max(20px, calc((100vw - var(--max)) / 2));
-  background: rgba(5, 2, 11, 0.74);
-  border-bottom: 1px solid rgba(0, 212, 170, 0.18);
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(123, 76, 194, 0.15);
   backdrop-filter: blur(14px);
 }
 
@@ -154,7 +160,7 @@ textarea {
   border-radius: var(--radius-sm);
   color: var(--accent);
   font-weight: 800;
-  box-shadow: 0 0 22px rgba(0, 212, 170, 0.22);
+  box-shadow: 0 0 22px rgba(123, 76, 194, 0.15);
 }
 
 .brand strong,
@@ -163,10 +169,15 @@ textarea {
   line-height: 1.15;
 }
 
+/* 3. 标题/重点文字大小微调 */
+.brand strong {
+  font-size: 15px;
+}
+
 .brand em {
   color: var(--muted);
   font-style: normal;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .site-nav {
@@ -175,7 +186,7 @@ textarea {
   gap: 22px;
   align-items: center;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px; /* 3. 正文字体适当放大 */
 }
 
 .site-nav a,
@@ -187,7 +198,7 @@ textarea {
 .site-nav a.active,
 .lang-switch:hover {
   color: var(--accent);
-  text-shadow: 0 0 10px rgba(0, 212, 170, 0.6);
+  text-shadow: 0 0 10px rgba(123, 76, 194, 0.3);
 }
 
 .site-nav a.active {
@@ -234,8 +245,8 @@ textarea {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0, 212, 170, 0.18), transparent 20rem),
-    linear-gradient(90deg, rgba(var(--primary-rgb), 0.28), transparent 55%);
+    radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(123, 76, 194, 0.12), transparent 20rem),
+    linear-gradient(90deg, rgba(var(--primary-rgb), 0.05), transparent 55%);
 }
 
 .hero-grid,
@@ -265,30 +276,31 @@ p {
   margin-top: 0;
 }
 
+/* 3. 标题等适当缩小，防止浅色背景下突兀 */
 h1 {
   max-width: 760px;
   margin-bottom: 22px;
-  font-size: clamp(44px, 7vw, 86px);
-  line-height: 1.03;
-  letter-spacing: 0;
+  font-size: clamp(38px, 5.5vw, 68px); /* 缩小上限与下限，提升精致感 */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 h2 {
   margin-bottom: 18px;
-  font-size: clamp(28px, 4vw, 46px);
-  line-height: 1.18;
-  letter-spacing: 0;
+  font-size: clamp(26px, 3.5vw, 38px); /* 适当缩小 */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: 20px;
-  line-height: 1.35;
+  font-size: 19px; /* 适当缩小 */
+  line-height: 1.4;
 }
 
 .hero-subtitle {
   max-width: 680px;
-  color: #dfe7ff;
-  font-size: clamp(20px, 2.4vw, 30px);
+  color: var(--primary); /* 改用深色主调增强辨识度 */
+  font-size: clamp(18px, 2.2vw, 24px); /* 适当缩小 */
 }
 
 .hero-actions,
@@ -315,18 +327,18 @@ h3 {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 12px rgba(0, 212, 170, 0.58);
+  box-shadow: 0 5px 15px rgba(123, 76, 194, 0.3);
   border-color: var(--accent);
 }
 
 .btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--primary), #006f67);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .btn-secondary {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(64, 38, 110, 0.05);
   border-color: var(--border-soft);
 }
 
@@ -339,7 +351,7 @@ h3 {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid rgba(0, 212, 170, 0.22);
+  border: 1px solid rgba(123, 76, 194, 0.15);
   box-shadow: var(--shadow);
 }
 
@@ -376,10 +388,10 @@ h3 {
 .diagnosis-form,
 .contact-info {
   background: var(--surface);
-  border: 1px solid rgba(var(--primary-rgb), 0.9);
+  border: 1px solid rgba(64, 38, 110, 0.08);
   border-radius: var(--radius);
   backdrop-filter: blur(8px);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 30px rgba(64, 38, 110, 0.05);
 }
 
 .glass {
@@ -399,7 +411,7 @@ h3 {
 .hero-panel strong {
   display: block;
   margin: 6px 0;
-  font-size: 22px;
+  font-size: 20px; /* 适当缩小 */
 }
 
 .section-heading {
@@ -407,9 +419,10 @@ h3 {
   margin-bottom: 34px;
 }
 
+/* 3. 正文字体适当放大 */
 .section-heading p:not(.section-index):not(.section-kicker) {
   color: var(--muted);
-  font-size: 18px;
+  font-size: 19px; 
 }
 
 .section-heading.narrow {
@@ -437,7 +450,7 @@ h3 {
   position: relative;
   padding: 22px;
   border-radius: var(--radius);
-  border: 1px solid rgba(var(--primary-rgb), 0.9);
+  border: 1px solid rgba(64, 38, 110, 0.08);
   background: var(--bg-card);
   overflow: hidden;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -468,7 +481,7 @@ h3 {
 .comparison-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 0 24px rgba(0, 212, 170, 0.18);
+  box-shadow: 0 10px 25px rgba(123, 76, 194, 0.12);
 }
 
 .metric-card:hover::after,
@@ -486,7 +499,7 @@ h3 {
   margin-bottom: 10px;
   color: var(--accent);
   font-family: var(--font-main);
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(26px, 3.5vw, 38px); /* 3. 适当缩小大数字标题 */
   font-weight: 800;
   line-height: 1;
 }
@@ -498,6 +511,7 @@ h3 {
 .logic-grid article,
 .team-card p {
   color: var(--muted);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .comparison-grid {
@@ -537,9 +551,9 @@ h3 {
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  border: 1px solid rgba(0, 212, 170, 0.22);
+  border: 1px solid rgba(123, 76, 194, 0.15);
   border-radius: var(--radius);
-  background: #080510;
+  background: #24143F; /* 使用文本色加深作为底层暗色 */
 }
 
 .scene-card img {
@@ -555,7 +569,7 @@ h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 20%, rgba(5, 2, 11, 0.92));
+  background: linear-gradient(180deg, transparent 20%, rgba(36, 20, 63, 0.9));
   z-index: 1;
 }
 
@@ -568,13 +582,14 @@ h3 {
 
 .scene-card span {
   margin-bottom: 8px;
-  color: var(--accent);
+  color: #fff; /* 黑色渐变层上改用白色保证可读性 */
   font-weight: 700;
 }
 
 .scene-card p {
   margin-bottom: 20px;
-  color: #edf4ff;
+  color: #f4f4f6;
+  font-size: 15px; /* 3. 正文字体适当放大 */
 }
 
 .scene-card:hover img {
@@ -586,17 +601,20 @@ h3 {
 .product-copy p,
 .case-copy p,
 .case-solution p,
+.case-results p,
 .case-summary p,
 .contact-info p {
   color: var(--muted);
+  font-size: 17px; /* 3. 正文字体适当放大 */
 }
 
 .about-copy blockquote {
   margin: 24px 0 0;
   padding: 22px;
   border-left: 3px solid var(--accent);
-  background: rgba(0, 212, 170, 0.08);
+  background: rgba(123, 76, 194, 0.06);
   border-radius: var(--radius-sm);
+  color: var(--primary);
 }
 
 .vision-card {
@@ -605,7 +623,7 @@ h3 {
 
 .vision-card h3 {
   color: var(--accent);
-  font-size: 34px;
+  font-size: 30px; /* 3. 适当缩小 */
 }
 
 .timeline {
@@ -617,8 +635,9 @@ h3 {
 .timeline span {
   padding: 10px 12px;
   border-left: 2px solid var(--accent);
-  background: rgba(255, 255, 255, 0.04);
-  color: #dfe7ff;
+  background: rgba(64, 38, 110, 0.04);
+  color: var(--text);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .team-grid {
@@ -633,7 +652,7 @@ h3 {
   object-fit: cover;
   border-radius: var(--radius-sm);
   margin-bottom: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(64, 38, 110, 0.04);
 }
 
 .research-block {
@@ -650,7 +669,7 @@ h3 {
   border-radius: var(--radius-sm);
   border: 1px solid var(--accent);
   color: var(--accent);
-  background: rgba(0, 212, 170, 0.08);
+  background: rgba(123, 76, 194, 0.06);
   white-space: nowrap;
 }
 
@@ -671,9 +690,10 @@ h3 {
   padding: 14px;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  color: var(--accent);
-  background: rgba(0, 212, 170, 0.06);
+  color: var(--primary);
+  background: rgba(123, 76, 194, 0.04);
   font-family: var(--font-main);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .architecture {
@@ -723,8 +743,9 @@ h3 {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(64, 38, 110, 0.04);
   cursor: pointer;
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .tab img {
@@ -737,9 +758,10 @@ h3 {
 }
 
 .tab.active {
-  color: var(--accent);
+  color: var(--primary);
   border-color: var(--accent);
-  box-shadow: 0 0 16px rgba(0, 212, 170, 0.18);
+  box-shadow: 0 4px 12px rgba(123, 76, 194, 0.1);
+  background: #fff;
 }
 
 .tab-panels {
@@ -749,9 +771,9 @@ h3 {
 .tab-panel {
   display: none;
   padding: 22px;
-  border: 1px solid rgba(var(--primary-rgb), 0.9);
+  border: 1px solid rgba(64, 38, 110, 0.1);
   border-radius: var(--radius-sm);
-  background: rgba(5, 2, 11, 0.42);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .tab-panel.active {
@@ -775,7 +797,8 @@ h3 {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--muted);
-  background: rgba(0, 212, 170, 0.05);
+  background: rgba(123, 76, 194, 0.04);
+  font-size: 15px; /* 3. 正文字体适当放大 */
 }
 
 .guarantee-strip span,
@@ -814,19 +837,20 @@ table {
 th,
 td {
   padding: 16px;
-  border-bottom: 1px solid rgba(0, 212, 170, 0.18);
+  border-bottom: 1px solid rgba(64, 38, 110, 0.1);
   text-align: left;
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 th {
-  color: var(--accent);
+  color: var(--primary);
   font-family: var(--font-main);
-  font-size: 13px;
+  font-size: 14px; /* 3. 适当缩小标题 */
   font-weight: 700;
 }
 
 tbody tr:hover {
-  background: rgba(0, 212, 170, 0.07);
+  background: rgba(123, 76, 194, 0.04);
 }
 
 .pain-grid {
@@ -835,7 +859,7 @@ tbody tr:hover {
 
 .pain-card {
   background:
-    linear-gradient(135deg, rgba(255, 92, 122, 0.12), transparent 58%),
+    linear-gradient(135deg, rgba(255, 92, 122, 0.06), transparent 58%),
     var(--bg-card);
 }
 
@@ -847,6 +871,8 @@ tbody tr:hover {
   margin-bottom: 14px;
   border-radius: 999px;
   border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: bold;
 }
 
 .case-hero {
@@ -867,12 +893,13 @@ tbody tr:hover {
   max-height: 330px;
   object-fit: cover;
   border-radius: var(--radius);
-  border: 1px solid rgba(0, 212, 170, 0.2);
+  border: 1px solid rgba(64, 38, 110, 0.1);
 }
 
 .case-copy ul {
   padding-left: 20px;
   color: var(--muted);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .solution-path {
@@ -884,8 +911,9 @@ tbody tr:hover {
   padding: 14px;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  color: #dfe7ff;
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .case-solution,
@@ -913,6 +941,7 @@ tbody tr:hover {
 .contact-info dd {
   margin: 4px 0 0;
   color: var(--text);
+  font-size: 17px; /* 3. 正文字体适当放大 */
 }
 
 .map-card {
@@ -930,8 +959,10 @@ tbody tr:hover {
   bottom: 16px;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(5, 2, 11, 0.82);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--text);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
 }
 
 .diagnosis-form {
@@ -945,7 +976,7 @@ tbody tr:hover {
   align-items: stretch;
   padding-bottom: 22px;
   margin-bottom: 22px;
-  border-bottom: 1px solid rgba(0, 212, 170, 0.16);
+  border-bottom: 1px solid rgba(64, 38, 110, 0.1);
 }
 
 .diagnosis-intro-copy {
@@ -962,8 +993,8 @@ tbody tr:hover {
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(0, 212, 170, 0.22);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(64, 38, 110, 0.1);
+  background: rgba(64, 38, 110, 0.02);
 }
 
 .diagnosis-intro-media img {
@@ -989,6 +1020,7 @@ label {
   display: grid;
   gap: 8px;
   color: var(--text);
+  font-size: 15px;
 }
 
 input,
@@ -998,9 +1030,9 @@ textarea {
   min-height: 44px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(0, 212, 170, 0.22);
+  border: 1px solid rgba(64, 38, 110, 0.15);
   color: var(--text);
-  background: rgba(5, 2, 11, 0.68);
+  background: rgba(255, 255, 255, 0.8);
   outline: none;
 }
 
@@ -1012,13 +1044,13 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.12);
+  box-shadow: 0 0 0 3px rgba(123, 76, 194, 0.12);
 }
 
 .form-error {
   min-height: 24px;
   color: var(--danger) !important;
-  text-shadow: 0 0 10px rgba(255, 92, 122, 0.25);
+  text-shadow: 0 0 10px rgba(255, 92, 122, 0.1);
 }
 
 .privacy {
@@ -1029,8 +1061,8 @@ textarea:focus {
 
 .footer {
   padding: 64px 0 48px;
-  border-top: 1px solid rgba(0, 212, 170, 0.18);
-  background: rgba(2, 1, 6, 0.86);
+  border-top: 1px solid rgba(64, 38, 110, 0.1);
+  background: rgba(244, 244, 246, 0.9);
 }
 
 .footer-grid {
@@ -1049,6 +1081,7 @@ textarea:focus {
   display: block;
   color: var(--muted);
   margin: 0 0 8px;
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .copyright {
@@ -1068,7 +1101,7 @@ textarea:focus {
 }
 
 .modal::backdrop {
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(36, 20, 63, 0.4); /* 使用主文本深色调和遮罩层 */
   backdrop-filter: blur(5px);
 }
 
@@ -1086,7 +1119,7 @@ textarea:focus {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(64, 38, 110, 0.04);
   cursor: pointer;
 }
 
@@ -1095,7 +1128,8 @@ textarea:focus {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--accent);
-  background: rgba(0, 212, 170, 0.07);
+  background: rgba(123, 76, 194, 0.05);
+  font-size: 16px; /* 3. 正文字体适当放大 */
 }
 
 .reveal {
@@ -1141,7 +1175,8 @@ textarea:focus {
     padding: 18px;
     border: 1px solid var(--border-soft);
     border-radius: var(--radius);
-    background: rgba(5, 2, 11, 0.94);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow);
   }
 
   .site-nav.open {
@@ -1203,7 +1238,7 @@ textarea:focus {
   }
 
   h1 {
-    font-size: 46px;
+    font-size: 38px; /* 3. 移动端同步等比缩小 */
   }
 
   .hero {
