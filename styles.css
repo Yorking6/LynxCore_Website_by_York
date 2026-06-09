@@ -1,7 +1,6 @@
-/* --- 字体嵌入声明 --- */
 @font-face {
   font-family: 'Xolonium';
-  src: url('./fonts/Xolonium.woff2') format('woff2');
+  src: url('./resource/fonts/Xolonium.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -9,20 +8,16 @@
 
 @font-face {
   font-family: 'Source Han Sans SC';
-  src: url('./fonts/SourceHanSansCN_Normal.woff2') format('woff2');
+  src: url('./resource/fonts/SourceHanSansCN_Normal.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* 2. 颜色重构 */
   --primary: #40266E;
   --primary-rgb: 64, 38, 110;
-  
-  /* 1. 全局字体引用：使用上面声明的 family 名称 */
   --font-main: "Xolonium", "Source Han Sans SC", sans-serif;
-  
   --bg-deep: #B9BEC9;
   --bg-deeper: #F4F4F6;
   --bg-card: rgba(255, 255, 255, 0.75);
@@ -54,9 +49,7 @@ body {
   margin: 0;
   font-family: var(--font-main);
   color: var(--text);
-  /* 3. 正文字体适当放大 */
   font-size: 17px;
-  /* 2. 背景渐变 */
   background:
     radial-gradient(circle at 18% 2%, rgba(123, 76, 194, 0.1), transparent 32rem),
     radial-gradient(circle at 88% 14%, rgba(64, 38, 110, 0.08), transparent 28rem),
